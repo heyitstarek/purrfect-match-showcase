@@ -2,9 +2,9 @@
 
 **Live web preview (seeded data):** [purrfecteg.com](https://purrfecteg.com)
 
-Purrfect Match is an in-development pet-adoption and responsible-rehoming platform for Egypt, anchored around Cairo and Giza. The application is built with Expo, React Native, TypeScript, and Supabase, with English and Egyptian Arabic (RTL) support and light/dark themes.
+Purrfect Match is a 66-route cross-platform mobile and web pet-adoption and responsible-rehoming application for Egypt, developed solo from the ground up with Expo, React Native, TypeScript, and Supabase. It supports English and Egyptian Arabic (RTL), light/dark themes, and adopter, lister, and admin moderation roles.
 
-> **Current status:** Personal project in active development. The public preview at `purrfecteg.com` uses seeded data. It has no live production users and has not been released on Google Play. The main application repository remains private to protect operational configuration and history.
+> **Current status:** In active development. The public preview at `purrfecteg.com` uses seeded data and has not yet launched on Google Play or opened live public adoption accounts. The main application repository remains private to protect operational configuration and history.
 
 ![Purrfect Match web preview landing screen](assets/purrfect_home_desktop.png)
 
@@ -65,9 +65,9 @@ Verification recorded on clean Linux CI in October 2026 covered:
 
 *Note: These checks verify code, schema, and isolated local contracts at that revision. Native device qualification, live provider activation, and store release remain separate gates.*
 
-## Ownership and workflow
+## Developer and workflow
 
-Tarek Mohamed SafaaEldin Mahmoud owns the product requirements, database schema, Row Level Security boundaries, QA, and release decisions. Coding agents support implementation speed, and changes are reviewed against the architecture and automated CI gates.
+Built solo from the ground up by Tarek Mohamed SafaaEldin Mahmoud, combining hands-on agentic engineering with direct control over system architecture, database security, automated verification, and deployment.
 
 ## Links
 
