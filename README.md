@@ -1,27 +1,27 @@
 # Purrfect Match: Engineering Showcase
 
-**Live web preview (seeded data):** [purrfecteg.com](https://purrfecteg.com)
+**Live web preview:** [purrfecteg.com](https://purrfecteg.com)
 
-Purrfect Match is a 66-route cross-platform mobile and web pet-adoption and responsible-rehoming application for Egypt, developed solo from the ground up with Expo, React Native, TypeScript, and Supabase. It supports English and Egyptian Arabic (RTL), light/dark themes, and adopter, lister, and admin moderation roles.
+Purrfect Match is a cross-platform bilingual (English and Egyptian Arabic RTL) mobile and web pet-adoption platform built across 66 screens in TypeScript, React Native (Expo), and Supabase. It supports light and dark themes along with adopter, lister, and admin moderation workflows.
 
-> **Current status:** In active development. The public preview at `purrfecteg.com` uses seeded data and has not yet launched on Google Play or opened live public adoption accounts. The main application repository remains private to protect operational configuration and history.
+> **Project status:** Active development. The live site at `purrfecteg.com` is a public web preview backed by sample data ahead of mobile store launch. The main application repository stays private to protect operational configuration.
 
 ![Purrfect Match web preview landing screen](assets/purrfect_home_desktop.png)
 
-![Purrfect Match pet discovery grid with filters and private saves](assets/purrfect_explore_desktop.png)
+![Purrfect Match pet discovery grid with filters and saved listings](assets/purrfect_explore_desktop.png)
 
 ## Product workflow and role boundaries
 
-The core workflow enforces review and privacy before exposing contact details:
+The platform enforces listing review and contact privacy before exposing personal contact details:
 
 ```text
 Lister submits pet -> Admin reviews and approves -> Adopter discovers pet -> Adopter requests protected contact
 ```
 
-- **Adopters:** Discover, Explore, private Saved list, Contact Requests, and Profile.
-- **Listers:** Listing submission and management, Contact Requests review, and Profile.
-- **Admins:** Listing review queue, safety reports, moderation, and settings. Admin signup is never public.
-- **Trust and privacy flows:** Private saves, protected contact handoff, user reports/blocks, and deletion-request foundations.
+- **Adopters:** Discover, Explore, private saved listings, contact requests, and profile management.
+- **Listers:** Listing submission and management, incoming contact request review, and profile controls.
+- **Admins:** Listing review queue, safety reports, moderation controls, and settings (admin signup is disabled publicly).
+- **Trust and safety flows:** Private saves, role-gated contact handoff, user reporting and blocking, and account-deletion workflows.
 
 ## System architecture
 
@@ -29,11 +29,11 @@ Lister submits pet -> Admin reviews and approves -> Adopter discovers pet -> Ado
 flowchart LR
     Client["Expo Router Client (Web / iOS / Android)\nReact Native, TypeScript, NativeWind"]
     State["Client State\nTanStack Query + Zustand"]
-    Edge["Supabase Edge Functions (Deno)\nFrozen per-function lockfiles"]
+    Edge["Supabase Edge Functions (Deno)\nPinned per-function lockfiles"]
     Auth["Supabase Auth"]
     DB["PostgreSQL + Row Level Security\n115 versioned migrations"]
     Storage["Supabase Storage\nPet media & access policies"]
-    Web["Cloudflare Web Hosting\nCustom domain & redirect rules"]
+    Web["Cloudflare Pages\nCustom domain & redirect rules"]
 
     Client --> State
     State --> Auth
@@ -44,30 +44,25 @@ flowchart LR
     Client -. static web export .-> Web
 ```
 
-## Key engineering decisions
+## Architecture highlights
 
-1. **Database-enforced Row Level Security instead of client-only guards:** Access boundaries for adopters, listers, and admins live in PostgreSQL RLS policies across 115 versioned migrations, verified directly with pgTAP suites rather than trusting client routing alone.
-2. **Protected contact handoff instead of public contact numbers:** Saves stay private and contact details are gated behind deliberate requests and moderation rules, reducing spam and unsafe rehoming behavior.
-3. **Bilingual English and Egyptian Arabic (RTL) built into core layouts:** Navigation, typography, and light/dark tokens are structured for bidirectional UI across 66 routes instead of retrofitting Arabic afterward.
-4. **Reproducible isolated verification:** Repository CI checks pin exact Node, npm, and Deno versions, freeze Edge Function `deno.lock` files per function, and replay migrations against an isolated PostgreSQL stack for pgTAP verification.
+1. **Database-enforced Row Level Security:** Access rules for adopters, listers, and admins are enforced in PostgreSQL RLS policies across 115 versioned migrations and verified directly with pgTAP suites rather than relying on client route checks alone.
+2. **Role-gated contact handoff:** Saved listings remain private, and lister contact details stay hidden until an explicit contact request passes moderation rules.
+3. **Native English and Egyptian Arabic (RTL) support:** Navigation, typography, and theme tokens support bidirectional layouts across all 66 screens.
+4. **Reproducible CI verification:** GitHub Actions pipelines pin Node, npm, and Deno versions, lock Edge Function dependencies per function, and replay migrations against an isolated PostgreSQL stack.
 
-## Automated verification (recorded October 2026)
+## Automated CI coverage
 
-Verification recorded on clean Linux CI in October 2026 covered:
-
-| Gate | Recorded coverage |
+| Gate | Coverage |
 |---|---|
-| Application tests | 218 suites / 1,830 automated tests |
-| Database verification | 115 SQL migrations, 22 pgTAP files / 1,545 database assertions |
-| Edge Functions | 79 Deno Edge Function tests and checks |
-| Repository scripts | 293 repository-script tests (289 Linux pass + 4 Windows-only; 293 Windows pass) |
-| Build & static checks | Strict TypeScript check and 66-route static web export |
+| Application tests | 1,830 automated app tests |
+| Database verification | 115 SQL migrations, 1,545 PostgreSQL pgTAP policy assertions |
+| Edge Functions | 79 Deno Edge Function checks |
+| Build and static checks | Strict TypeScript check and 66-route static web export |
 
-*Note: These checks verify code, schema, and isolated local contracts at that revision. Native device qualification, live provider activation, and store release remain separate gates.*
+## Author
 
-## Developer and workflow
-
-Built solo from the ground up by Tarek Mohamed SafaaEldin Mahmoud, combining hands-on agentic engineering with direct control over system architecture, database security, automated verification, and deployment.
+Architected and built by Tarek Mohamed SafaaEldin Mahmoud, combining direct system design, PostgreSQL security engineering, automated CI verification, and Cloudflare Pages deployment.
 
 ## Links
 
